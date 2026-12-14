@@ -1,0 +1,19 @@
+deploy/docker-compose.yml
+pki/out/
+results/
+*.pem
+*.key
+vm/
+*.img
+
+# filled in on the measurement machine
+*.local.env
+!campaign-1-results/**/env/*.local.env
+
+/hop
+/bin/
+*.test
+*.out
+__pycache__/
+.venv/
+.DS_Store

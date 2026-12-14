@@ -1,0 +1,60 @@
+
+== kernel and CPU
+kernel:        Linux 7.0.0-1017-gcp
+cpu model:     Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
+cpus online:   0-21
+smt:           on
+thread siblings (logical CPU: CPUs sharing its core) – give each service whole cores:
+  cpu0   0,11
+  cpu1   1,12
+  cpu2   2,13
+  cpu3   3,14
+  cpu4   4,15
+  cpu5   5,16
+  cpu6   6,17
+  cpu7   7,18
+  cpu8   8,19
+  cpu9   9,20
+  cpu10  10,21
+  cpu11  0,11
+  cpu12  1,12
+  cpu13  2,13
+  cpu14  3,14
+  cpu15  4,15
+  cpu16  5,16
+  cpu17  6,17
+  cpu18  7,18
+  cpu19  8,19
+  cpu20  9,20
+  cpu21  10,21
+
+== frequency and memory
+governor:      none (no cpufreq: typical for a cloud VM)
+thp:           always [madvise] never
+swap:          off
+clocksource:   tsc
+
+== interrupts
+irqbalance:    inactive
+default irq affinity: 3fffff
+interrupt affinity (CPU list: number of interrupts bound to it):
+       19 0-21
+        3 0
+        2 9
+        2 8
+        2 7
+        2 6
+        2 5
+        2 4
+
+== network
+somaxconn:           4096
+ip_local_port_range: 32768	60999
+nf_conntrack_max:    262144
+mtu:           ens3 1460
+mtu docker0:   1400
+mtu check:     ok (Docker networks are set below the MTU of ens3)
+
+== Docker and cgroups
+cgroup:        v2 (cpuset cpu io memory hugetlb pids rdma misc dmem)
+docker:        29.1.3, cgroup driver systemd, cgroup v2, 22 CPUs

@@ -1,0 +1,151 @@
+"""Writes a docker-compose file for the chain edge -> s1 -> ... -> sN.
+
+    [MTLS=on|off] [JWT=on|off] python3 deploy/gen_compose.py N [PARAMS_FILE]
+
+PARAMS_FILE holds KEY=value lines (see deploy/params/); variables already set
+in the environment take precedence. Containers differ between configurations
+only in MTLS, JWT and the scheme of NEXT_URL.
+"""
+
+from __future__ import annotations
+
+import argparse
+import os
+import sys
+from pathlib import Path
+
+import yaml
+from dotenv import dotenv_values
+
+REPO_DIR = Path(__file__).resolve().parent.parent
+TRUST_DOMAIN = "thesis.local"
+MAIN_PORT = 8080
+ADMIN_PORT = 9090
+
+DEFAULTS = {
+    "MTLS": "off",
+    "JWT": "off",
+    "OUT": str(REPO_DIR / "deploy" / "docker-compose.yml"),
+    "PROJECT": "zt-bench",
+    "IMAGE": "",  # empty: build from this repo
+    "PKI_HOST_DIR": str(REPO_DIR / "pki" / "out"),
+    "RUN_AS": f"{os.getuid()}:{os.getgid()}",  # must own the keys
+    "EDGE_PUBLISH": "127.0.0.1:8080",  # HOST:PORT or none
+    "ADMIN_PUBLISH": "127.0.0.1:9100",  # edge on PORT, s1 on PORT+1, ...
+    "GOGC_VALUE": "100",
+    "NOFILE": "65536",
+    "SOMAXCONN": "4096",
+    "LOCAL_PORT_RANGE": "1024 65535",
+    "LOG_MAX_SIZE": "10m",
+}
+# Passed to the service only when set.
+OPTIONAL_ENV = ["WORK_ROUNDS", "RESPONSE_BYTES", "MAX_IDLE_CONNS_PER_HOST", "JWT_TTL"]
+
+
+def count_cpus(cpuset: str) -> int:
+    count = 0
+    for part in cpuset.split(","):
+        low, _, high = part.partition("-")
+        count += int(high or low) - int(low) + 1
+    return count
+
+
+def service(p: dict, index: int, name: str, next_hop: str, prev_hop: str) -> dict:
+    cpuset = p.get(f"CPUSET_{name}", "")
+    env = {
+        "ROLE": "edge" if name == "edge" else "hop",
+        "SERVICE_NAME": name,
+        "LISTEN_ADDR": f":{MAIN_PORT}",
+        "ADMIN_ADDR": f":{ADMIN_PORT}",
+    }
+    if next_hop:
+        scheme = "https" if p["MTLS"] == "on" else "http"  # Edge itself always listens on HTTP
+        env["NEXT_URL"] = f"{scheme}://{next_hop}:{MAIN_PORT}"
+    if prev_hop:
+        env["PREV_HOP_ID"] = f"spiffe://{TRUST_DOMAIN}/svc/{prev_hop}"
+    env |= {"PKI_DIR": "/pki", "MTLS": p["MTLS"], "JWT": p["JWT"], "GOGC": p["GOGC_VALUE"]}
+    if cpuset:
+        env["GOMAXPROCS"] = str(count_cpus(cpuset))
+    env |= {key: p[key] for key in OPTIONAL_ENV if p.get(key)}
+
+    s = {
+        "image": p["IMAGE"] or "zt-bench/hop:dev",
+        "restart": "no",
+        "user": p["RUN_AS"],
+        "ulimits": {"nofile": {"soft": int(p["NOFILE"]), "hard": int(p["NOFILE"])}},
+        "sysctls": {
+            "net.core.somaxconn": p["SOMAXCONN"],
+            "net.ipv4.ip_local_port_range": p["LOCAL_PORT_RANGE"],
+        },
+        "logging": {"driver": "json-file", "options": {"max-size": p["LOG_MAX_SIZE"]}},
+    }
+    if p["IMAGE"]:
+        s["pull_policy"] = "never"
+    else:
+        s["build"] = {"context": str(REPO_DIR)}
+    if cpuset:
+        s["cpuset"] = cpuset
+    s["environment"] = env
+    s["volumes"] = [
+        {
+            "type": "bind",
+            "source": f"{p['PKI_HOST_DIR']}/{name}",
+            "target": "/pki",
+            "read_only": True,
+            "bind": {"create_host_path": False},
+        }
+    ]
+    ports = []
+    if name == "edge" and p["EDGE_PUBLISH"] != "none":
+        ports.append(f"{p['EDGE_PUBLISH']}:{MAIN_PORT}")
+    if p["ADMIN_PUBLISH"] != "none":
+        host, _, first = p["ADMIN_PUBLISH"].rpartition(":")
+        ports.append(f"{host + ':' if host else ''}{int(first) + index}:{ADMIN_PORT}")
+    if ports:
+        s["ports"] = ports
+    if next_hop:
+        s["depends_on"] = [next_hop]
+    return s
+
+
+def compose(n: int, p: dict) -> dict:
+    names = ["edge"] + [f"s{i}" for i in range(1, n + 1)]
+    services = {}
+    for index, name in enumerate(names):
+        next_hop = names[index + 1] if index < n else ""
+        prev_hop = names[index - 1] if index > 0 else ""
+        services[name] = service(p, index, name, next_hop, prev_hop)
+    return {"name": p["PROJECT"], "services": services}
+
+
+class Dumper(yaml.SafeDumper):
+    def ignore_aliases(self, data):
+        return True
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("n", type=int)
+    parser.add_argument("params_file", nargs="?")
+    args = parser.parse_args(argv)
+    if args.n < 1:
+        parser.error("N must be at least 1")
+
+    p = dict(DEFAULTS)
+    if args.params_file:
+        p |= {k: v for k, v in dotenv_values(args.params_file).items() if v is not None}
+    p |= {k: v for k, v in os.environ.items() if k in p or k in OPTIONAL_ENV or k.startswith("CPUSET_")}
+    if not p.get("CPUSET_edge"):
+        print("gen-compose: no cpusets, development stack only", file=sys.stderr)
+
+    params = f", params={args.params_file}" if args.params_file else ""
+    header = f"# Generated by deploy/gen_compose.py {args.n} (MTLS={p['MTLS']}, JWT={p['JWT']}{params})\n"
+    Path(p["OUT"]).write_text(
+        header + yaml.dump(compose(args.n, p), Dumper=Dumper, sort_keys=False, width=1000)
+    )
+    print(f"wrote {p['OUT']}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

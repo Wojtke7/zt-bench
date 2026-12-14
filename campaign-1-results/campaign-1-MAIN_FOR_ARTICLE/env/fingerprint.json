@@ -1,0 +1,43 @@
+{
+  "images": {
+    "golang": "golang@sha256:5e8afd493a7124a8586e134d9b532731161d4b9becf9dee5a5956b107426f93d",
+    "k6": "grafana/k6@sha256:2dd4756ec6e14e62778916e1eb850108e4b499304c02df56760fa0bdb0fba0b8"
+  },
+  "docker": {
+    "ServerVersion": "29.1.3",
+    "KernelVersion": "7.0.0-1017-gcp",
+    "OperatingSystem": "Ubuntu 24.04.5 LTS",
+    "Architecture": "x86_64",
+    "NCPU": 22,
+    "MemTotal": 46274117632,
+    "CgroupDriver": "systemd",
+    "CgroupVersion": "2",
+    "Driver": "overlayfs",
+    "DefaultRuntime": "runc"
+  },
+  "host": {
+    "kernel": "Linux 7.0.0-1017-gcp x86_64",
+    "cpu_model": "Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz",
+    "cpus_online": "0-21",
+    "thread_siblings": "0 0,11\n1 1,12\n2 2,13\n3 3,14\n4 4,15\n5 5,16\n6 6,17\n7 7,18\n8 8,19\n9 9,20\n10 10,21\n11 0,11\n12 1,12\n13 2,13\n14 3,14\n15 4,15\n16 5,16\n17 6,17\n18 7,18\n19 8,19\n20 9,20\n21 10,21",
+    "governor": "none",
+    "transparent_hugepage": "always [madvise] never",
+    "clocksource": "tsc",
+    "mem_total": "MemTotal:       45189568 kB",
+    "loadavg": "1.09 0.55 0.22 1/510 106",
+    "cmdline": "BOOT_IMAGE=/vmlinuz-7.0.0-1017-gcp root=PARTUUID=27c09ec4-48e8-4dfd-be36-678080b236c7 ro console=ttyS0,115200 panic=-1",
+    "cgroup_controllers": "cpuset cpu io memory hugetlb pids rdma misc dmem"
+  },
+  "cpu_benchmark_ms": [
+    231,
+    229,
+    228
+  ],
+  "container_rtt": {
+    "min_ms": 0.007,
+    "avg_ms": 0.008,
+    "max_ms": 0.046,
+    "packet_loss_percent": 0,
+    "packets": 200
+  }
+}

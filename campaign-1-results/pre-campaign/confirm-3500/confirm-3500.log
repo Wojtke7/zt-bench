@@ -1,0 +1,62 @@
+gate (docker): formatting, vet, tests ...
+environment fingerprint ...
+negative smoke test on the deployed stack ...
+  ok   edge calls s1 (allowed): expected 200, got status 200 (curl exit 0)
+  ok   s1 calls s2 (allowed): expected 200, got status 200 (curl exit 0)
+  ok   s2 calls s1 (valid certificate, wrong caller): expected 403, got status 403 (curl exit 0)
+  ok   edge calls s2 (skipping a hop): expected 403, got status 403 (curl exit 0)
+  ok   no client certificate: expected reject, got status 0 (curl exit 56)
+  ok   plain HTTP on the TLS port: expected 400, got status 400 (curl exit 0)
+  ok   TLS 1.2 client: expected reject, got status 0 (curl exit 35)
+  ok   valid external token at Edge: expected 200, got status 200 (curl exit 0)
+  ok   no token at Edge: expected 401, got status 401 (curl exit 0)
+  ok   no token at a hop: expected 401, got status 401 (curl exit 0)
+  ok   defective certificate: foreign-ca (valid certificate issued by a CA the services do not trust): expected reject, got status 0 (curl exit 56)
+  ok   defective certificate: server-auth-only (EKU serverAuth only: not allowed to authenticate as a client): expected reject, got status 0 (curl exit 56)
+  ok   defective certificate: expired (validity period ended): expected reject, got status 0 (curl exit 56)
+  ok   defective certificate: wrong-trust-domain (URI SAN from another trust domain): expected 403, got status 403 (curl exit 0)
+  ok   defective certificate: two-uris (two URI SANs: identity is ambiguous): expected 403, got status 403 (curl exit 0)
+  ok   defective certificate: no-eku (no EKU extension at all: Go treats this as 'any usage' and accepts it): expected 200, got status 200 (curl exit 0)
+  ok   token at Edge: external-expired (external token past its expiry): expected 401, got status 401 (curl exit 0)
+  ok   token at Edge: external-wrong-audience (external token for another audience): expected 401, got status 401 (curl exit 0)
+  ok   token at Edge: external-wrong-issuer (external token from another issuer): expected 401, got status 401 (curl exit 0)
+  ok   token at Edge: external-forged (external token signed with a key Edge does not know): expected 401, got status 401 (curl exit 0)
+  ok   token at Edge: external-no-scope (valid external token without the required scope): expected 403, got status 403 (curl exit 0)
+  ok   token at Edge: internal-valid (valid internal token presented to Edge as if it were external): expected 401, got status 401 (curl exit 0)
+  ok   token at a hop: internal-expired (internal token past its expiry): expected 401, got status 401 (curl exit 0)
+  ok   token at a hop: internal-no-scope (valid internal token without the required scope): expected 403, got status 403 (curl exit 0)
+  ok   token at a hop: external-as-internal (valid external token presented to a hop): expected 401, got status 401 (curl exit 0)
+  ok   token at Edge: external-alg-none (unsigned external token with "alg":"none"): expected 401, got status 401 (curl exit 0)
+smoke test: 26/26 cases passed
+session confirm-3500 -> /home/ubuntu/zt-bench/results/confirm-3500
+round 1/6: N5-baseline N5-mtls N5-jwt N5-mtls+jwt
+  r01-001-N5-baseline-a1: valid
+  r01-002-N5-mtls-a1: valid
+  r01-003-N5-jwt-a1: valid
+  r01-004-N5-mtls_jwt-a1: valid
+round 2/6: N5-baseline N5-mtls N5-mtls+jwt N5-jwt
+  r02-005-N5-baseline-a1: valid
+  r02-006-N5-mtls-a1: valid
+  r02-007-N5-mtls_jwt-a1: valid
+  r02-008-N5-jwt-a1: valid
+round 3/6: N5-mtls+jwt N5-baseline N5-jwt N5-mtls
+  r03-009-N5-mtls_jwt-a1: valid
+  r03-010-N5-baseline-a1: valid
+  r03-011-N5-jwt-a1: valid
+  r03-012-N5-mtls-a1: valid
+round 4/6: N5-mtls N5-jwt N5-baseline N5-mtls+jwt
+  r04-013-N5-mtls-a1: valid
+  r04-014-N5-jwt-a1: valid
+  r04-015-N5-baseline-a1: valid
+  r04-016-N5-mtls_jwt-a1: valid
+round 5/6: N5-mtls N5-baseline N5-mtls+jwt N5-jwt
+  r05-017-N5-mtls-a1: valid
+  r05-018-N5-baseline-a1: valid
+  r05-019-N5-mtls_jwt-a1: valid
+  r05-020-N5-jwt-a1: valid
+round 6/6: N5-jwt N5-mtls+jwt N5-baseline N5-mtls
+  r06-021-N5-jwt-a1: valid
+  r06-022-N5-mtls_jwt-a1: valid
+  r06-023-N5-baseline-a1: valid
+  r06-024-N5-mtls-a1: valid
+session confirm-3500: 24 runs, 24 valid, complete

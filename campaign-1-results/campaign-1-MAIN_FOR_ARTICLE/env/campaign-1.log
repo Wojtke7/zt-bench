@@ -1,0 +1,254 @@
+gate (docker): formatting, vet, tests ...
+environment fingerprint ...
+negative smoke test on the deployed stack ...
+  ok   edge calls s1 (allowed): expected 200, got status 200 (curl exit 0)
+  ok   s1 calls s2 (allowed): expected 200, got status 200 (curl exit 0)
+  ok   s2 calls s1 (valid certificate, wrong caller): expected 403, got status 403 (curl exit 0)
+  ok   edge calls s2 (skipping a hop): expected 403, got status 403 (curl exit 0)
+  ok   no client certificate: expected reject, got status 0 (curl exit 56)
+  ok   plain HTTP on the TLS port: expected 400, got status 400 (curl exit 0)
+  ok   TLS 1.2 client: expected reject, got status 0 (curl exit 35)
+  ok   valid external token at Edge: expected 200, got status 200 (curl exit 0)
+  ok   no token at Edge: expected 401, got status 401 (curl exit 0)
+  ok   no token at a hop: expected 401, got status 401 (curl exit 0)
+  ok   defective certificate: foreign-ca (valid certificate issued by a CA the services do not trust): expected reject, got status 0 (curl exit 56)
+  ok   defective certificate: server-auth-only (EKU serverAuth only: not allowed to authenticate as a client): expected reject, got status 0 (curl exit 56)
+  ok   defective certificate: expired (validity period ended): expected reject, got status 0 (curl exit 56)
+  ok   defective certificate: wrong-trust-domain (URI SAN from another trust domain): expected 403, got status 403 (curl exit 0)
+  ok   defective certificate: two-uris (two URI SANs: identity is ambiguous): expected 403, got status 403 (curl exit 0)
+  ok   defective certificate: no-eku (no EKU extension at all: Go treats this as 'any usage' and accepts it): expected 200, got status 200 (curl exit 0)
+  ok   token at Edge: external-expired (external token past its expiry): expected 401, got status 401 (curl exit 0)
+  ok   token at Edge: external-wrong-audience (external token for another audience): expected 401, got status 401 (curl exit 0)
+  ok   token at Edge: external-wrong-issuer (external token from another issuer): expected 401, got status 401 (curl exit 0)
+  ok   token at Edge: external-forged (external token signed with a key Edge does not know): expected 401, got status 401 (curl exit 0)
+  ok   token at Edge: external-no-scope (valid external token without the required scope): expected 403, got status 403 (curl exit 0)
+  ok   token at Edge: internal-valid (valid internal token presented to Edge as if it were external): expected 401, got status 401 (curl exit 0)
+  ok   token at a hop: internal-expired (internal token past its expiry): expected 401, got status 401 (curl exit 0)
+  ok   token at a hop: internal-no-scope (valid internal token without the required scope): expected 403, got status 403 (curl exit 0)
+  ok   token at a hop: external-as-internal (valid external token presented to a hop): expected 401, got status 401 (curl exit 0)
+  ok   token at Edge: external-alg-none (unsigned external token with "alg":"none"): expected 401, got status 401 (curl exit 0)
+smoke test: 26/26 cases passed
+session campaign-1 -> /home/ubuntu/zt-bench/results/campaign-1
+round 1/17: N1-mtls+jwt N1-baseline N1-jwt N3-jwt N3-baseline N1-mtls N5-baseline N5-mtls+jwt N3-mtls N5-jwt N3-mtls+jwt N5-mtls
+  r01-001-N1-mtls_jwt-a1: valid
+  r01-002-N1-baseline-a1: valid
+  r01-003-N1-jwt-a1: valid
+  r01-004-N3-jwt-a1: valid
+  r01-005-N3-baseline-a1: valid
+  r01-006-N1-mtls-a1: valid
+  r01-007-N5-baseline-a1: INVALID – s4: opened 3 new connections inside the measurement window
+  r01-008-N5-mtls_jwt-a1: valid
+  r01-009-N3-mtls-a1: valid
+  r01-010-N5-jwt-a1: valid
+  r01-011-N3-mtls_jwt-a1: valid
+  r01-012-N5-mtls-a1: valid
+  r01-013-N5-baseline-a2: valid
+round 2/17: N1-mtls N3-mtls N5-mtls N5-baseline N3-jwt N3-baseline N1-jwt N1-mtls+jwt N5-mtls+jwt N5-jwt N3-mtls+jwt N1-baseline
+  r02-014-N1-mtls-a1: valid
+  r02-015-N3-mtls-a1: valid
+  r02-016-N5-mtls-a1: valid
+  r02-017-N5-baseline-a1: valid
+  r02-018-N3-jwt-a1: valid
+  r02-019-N3-baseline-a1: valid
+  r02-020-N1-jwt-a1: valid
+  r02-021-N1-mtls_jwt-a1: valid
+  r02-022-N5-mtls_jwt-a1: valid
+  r02-023-N5-jwt-a1: valid
+  r02-024-N3-mtls_jwt-a1: valid
+  r02-025-N1-baseline-a1: valid
+round 3/17: N3-baseline N3-mtls N3-mtls+jwt N1-jwt N5-jwt N5-mtls N1-baseline N5-baseline N3-jwt N1-mtls+jwt N1-mtls N5-mtls+jwt
+  r03-026-N3-baseline-a1: valid
+  r03-027-N3-mtls-a1: valid
+  r03-028-N3-mtls_jwt-a1: valid
+  r03-029-N1-jwt-a1: valid
+  r03-030-N5-jwt-a1: valid
+  r03-031-N5-mtls-a1: valid
+  r03-032-N1-baseline-a1: valid
+  r03-033-N5-baseline-a1: valid
+  r03-034-N3-jwt-a1: valid
+  r03-035-N1-mtls_jwt-a1: valid
+  r03-036-N1-mtls-a1: valid
+  r03-037-N5-mtls_jwt-a1: valid
+round 4/17: N3-jwt N1-mtls+jwt N5-baseline N1-baseline N1-mtls N3-mtls+jwt N3-baseline N3-mtls N5-mtls+jwt N1-jwt N5-mtls N5-jwt
+  r04-038-N3-jwt-a1: valid
+  r04-039-N1-mtls_jwt-a1: valid
+  r04-040-N5-baseline-a1: valid
+  r04-041-N1-baseline-a1: valid
+  r04-042-N1-mtls-a1: valid
+  r04-043-N3-mtls_jwt-a1: valid
+  r04-044-N3-baseline-a1: valid
+  r04-045-N3-mtls-a1: valid
+  r04-046-N5-mtls_jwt-a1: valid
+  r04-047-N1-jwt-a1: valid
+  r04-048-N5-mtls-a1: valid
+  r04-049-N5-jwt-a1: valid
+round 5/17: N1-mtls+jwt N3-jwt N1-baseline N3-mtls+jwt N1-jwt N1-mtls N3-mtls N5-mtls N5-baseline N5-jwt N5-mtls+jwt N3-baseline
+  r05-050-N1-mtls_jwt-a1: valid
+  r05-051-N3-jwt-a1: valid
+  r05-052-N1-baseline-a1: valid
+  r05-053-N3-mtls_jwt-a1: valid
+  r05-054-N1-jwt-a1: valid
+  r05-055-N1-mtls-a1: valid
+  r05-056-N3-mtls-a1: valid
+  r05-057-N5-mtls-a1: valid
+  r05-058-N5-baseline-a1: valid
+  r05-059-N5-jwt-a1: valid
+  r05-060-N5-mtls_jwt-a1: valid
+  r05-061-N3-baseline-a1: valid
+round 6/17: N1-mtls N5-mtls+jwt N1-mtls+jwt N5-baseline N5-mtls N3-mtls+jwt N1-baseline N3-jwt N3-baseline N1-jwt N5-jwt N3-mtls
+  r06-062-N1-mtls-a1: valid
+  r06-063-N5-mtls_jwt-a1: valid
+  r06-064-N1-mtls_jwt-a1: valid
+  r06-065-N5-baseline-a1: valid
+  r06-066-N5-mtls-a1: valid
+  r06-067-N3-mtls_jwt-a1: valid
+  r06-068-N1-baseline-a1: valid
+  r06-069-N3-jwt-a1: valid
+  r06-070-N3-baseline-a1: valid
+  r06-071-N1-jwt-a1: valid
+  r06-072-N5-jwt-a1: valid
+  r06-073-N3-mtls-a1: valid
+round 7/17: N1-baseline N1-mtls N5-baseline N5-mtls N1-mtls+jwt N3-jwt N1-jwt N5-mtls+jwt N5-jwt N3-baseline N3-mtls N3-mtls+jwt
+  r07-074-N1-baseline-a1: valid
+  r07-075-N1-mtls-a1: valid
+  r07-076-N5-baseline-a1: valid
+  r07-077-N5-mtls-a1: valid
+  r07-078-N1-mtls_jwt-a1: valid
+  r07-079-N3-jwt-a1: valid
+  r07-080-N1-jwt-a1: valid
+  r07-081-N5-mtls_jwt-a1: valid
+  r07-082-N5-jwt-a1: valid
+  r07-083-N3-baseline-a1: valid
+  r07-084-N3-mtls-a1: valid
+  r07-085-N3-mtls_jwt-a1: valid
+round 8/17: N1-baseline N5-mtls N5-mtls+jwt N1-mtls N3-mtls N3-mtls+jwt N5-jwt N3-baseline N1-jwt N3-jwt N1-mtls+jwt N5-baseline
+  r08-086-N1-baseline-a1: valid
+  r08-087-N5-mtls-a1: valid
+  r08-088-N5-mtls_jwt-a1: valid
+  r08-089-N1-mtls-a1: valid
+  r08-090-N3-mtls-a1: valid
+  r08-091-N3-mtls_jwt-a1: valid
+  r08-092-N5-jwt-a1: valid
+  r08-093-N3-baseline-a1: valid
+  r08-094-N1-jwt-a1: valid
+  r08-095-N3-jwt-a1: valid
+  r08-096-N1-mtls_jwt-a1: valid
+  r08-097-N5-baseline-a1: valid
+round 9/17: N1-mtls N3-jwt N5-mtls+jwt N5-baseline N3-mtls N5-jwt N3-mtls+jwt N5-mtls N1-jwt N3-baseline N1-baseline N1-mtls+jwt
+  r09-098-N1-mtls-a1: valid
+  r09-099-N3-jwt-a1: valid
+  r09-100-N5-mtls_jwt-a1: valid
+  r09-101-N5-baseline-a1: valid
+  r09-102-N3-mtls-a1: valid
+  r09-103-N5-jwt-a1: valid
+  r09-104-N3-mtls_jwt-a1: valid
+  r09-105-N5-mtls-a1: valid
+  r09-106-N1-jwt-a1: valid
+  r09-107-N3-baseline-a1: valid
+  r09-108-N1-baseline-a1: valid
+  r09-109-N1-mtls_jwt-a1: valid
+round 10/17: N1-mtls N3-mtls N3-mtls+jwt N5-mtls+jwt N5-jwt N1-jwt N1-mtls+jwt N3-jwt N5-baseline N1-baseline N3-baseline N5-mtls
+  r10-110-N1-mtls-a1: valid
+  r10-111-N3-mtls-a1: valid
+  r10-112-N3-mtls_jwt-a1: valid
+  r10-113-N5-mtls_jwt-a1: valid
+  r10-114-N5-jwt-a1: valid
+  r10-115-N1-jwt-a1: valid
+  r10-116-N1-mtls_jwt-a1: valid
+  r10-117-N3-jwt-a1: valid
+  r10-118-N5-baseline-a1: valid
+  r10-119-N1-baseline-a1: valid
+  r10-120-N3-baseline-a1: valid
+  r10-121-N5-mtls-a1: valid
+round 11/17: N3-jwt N5-jwt N5-baseline N5-mtls N1-baseline N5-mtls+jwt N1-mtls N1-jwt N3-baseline N1-mtls+jwt N3-mtls+jwt N3-mtls
+  r11-122-N3-jwt-a1: valid
+  r11-123-N5-jwt-a1: valid
+  r11-124-N5-baseline-a1: valid
+  r11-125-N5-mtls-a1: valid
+  r11-126-N1-baseline-a1: valid
+  r11-127-N5-mtls_jwt-a1: valid
+  r11-128-N1-mtls-a1: valid
+  r11-129-N1-jwt-a1: valid
+  r11-130-N3-baseline-a1: valid
+  r11-131-N1-mtls_jwt-a1: valid
+  r11-132-N3-mtls_jwt-a1: valid
+  r11-133-N3-mtls-a1: valid
+round 12/17: N1-jwt N3-mtls N5-mtls+jwt N1-mtls N5-jwt N3-mtls+jwt N1-baseline N3-baseline N1-mtls+jwt N3-jwt N5-mtls N5-baseline
+  r12-134-N1-jwt-a1: valid
+  r12-135-N3-mtls-a1: valid
+  r12-136-N5-mtls_jwt-a1: valid
+  r12-137-N1-mtls-a1: valid
+  r12-138-N5-jwt-a1: valid
+  r12-139-N3-mtls_jwt-a1: valid
+  r12-140-N1-baseline-a1: valid
+  r12-141-N3-baseline-a1: valid
+  r12-142-N1-mtls_jwt-a1: valid
+  r12-143-N3-jwt-a1: valid
+  r12-144-N5-mtls-a1: valid
+  r12-145-N5-baseline-a1: valid
+round 13/17: N1-jwt N5-mtls+jwt N3-baseline N3-mtls N5-jwt N1-mtls N1-mtls+jwt N1-baseline N3-jwt N3-mtls+jwt N5-mtls N5-baseline
+  r13-146-N1-jwt-a1: valid
+  r13-147-N5-mtls_jwt-a1: valid
+  r13-148-N3-baseline-a1: valid
+  r13-149-N3-mtls-a1: valid
+  r13-150-N5-jwt-a1: valid
+  r13-151-N1-mtls-a1: valid
+  r13-152-N1-mtls_jwt-a1: valid
+  r13-153-N1-baseline-a1: valid
+  r13-154-N3-jwt-a1: valid
+  r13-155-N3-mtls_jwt-a1: valid
+  r13-156-N5-mtls-a1: valid
+  r13-157-N5-baseline-a1: valid
+round 14/17: N1-mtls N5-mtls N5-baseline N1-baseline N3-baseline N1-jwt N5-jwt N3-mtls N3-jwt N1-mtls+jwt N5-mtls+jwt N3-mtls+jwt
+  r14-158-N1-mtls-a1: valid
+  r14-159-N5-mtls-a1: valid
+  r14-160-N5-baseline-a1: valid
+  r14-161-N1-baseline-a1: valid
+  r14-162-N3-baseline-a1: valid
+  r14-163-N1-jwt-a1: valid
+  r14-164-N5-jwt-a1: valid
+  r14-165-N3-mtls-a1: valid
+  r14-166-N3-jwt-a1: valid
+  r14-167-N1-mtls_jwt-a1: valid
+  r14-168-N5-mtls_jwt-a1: valid
+  r14-169-N3-mtls_jwt-a1: valid
+round 15/17: N5-baseline N3-mtls+jwt N1-baseline N3-mtls N1-jwt N5-mtls N1-mtls N5-jwt N3-baseline N1-mtls+jwt N5-mtls+jwt N3-jwt
+  r15-170-N5-baseline-a1: valid
+  r15-171-N3-mtls_jwt-a1: valid
+  r15-172-N1-baseline-a1: valid
+  r15-173-N3-mtls-a1: valid
+  r15-174-N1-jwt-a1: valid
+  r15-175-N5-mtls-a1: valid
+  r15-176-N1-mtls-a1: valid
+  r15-177-N5-jwt-a1: valid
+  r15-178-N3-baseline-a1: valid
+  r15-179-N1-mtls_jwt-a1: valid
+  r15-180-N5-mtls_jwt-a1: valid
+  r15-181-N3-jwt-a1: valid
+round 16/17: N3-jwt N5-mtls N3-mtls N1-mtls+jwt N3-mtls+jwt N1-baseline N1-mtls N5-jwt N5-mtls+jwt N3-baseline N5-baseline N1-jwt
+  r16-182-N3-jwt-a1: valid
+  r16-183-N5-mtls-a1: valid
+  r16-184-N3-mtls-a1: valid
+  r16-185-N1-mtls_jwt-a1: valid
+  r16-186-N3-mtls_jwt-a1: valid
+  r16-187-N1-baseline-a1: valid
+  r16-188-N1-mtls-a1: valid
+  r16-189-N5-jwt-a1: valid
+  r16-190-N5-mtls_jwt-a1: valid
+  r16-191-N3-baseline-a1: valid
+  r16-192-N5-baseline-a1: valid
+  r16-193-N1-jwt-a1: valid
+round 17/17: N5-jwt N3-jwt N1-jwt N3-baseline N5-baseline N3-mtls N1-baseline N3-mtls+jwt N5-mtls+jwt N5-mtls N1-mtls+jwt N1-mtls
+  r17-194-N5-jwt-a1: valid
+  r17-195-N3-jwt-a1: valid
+  r17-196-N1-jwt-a1: valid
+  r17-197-N3-baseline-a1: valid
+  r17-198-N5-baseline-a1: valid
+  r17-199-N3-mtls-a1: valid
+  r17-200-N1-baseline-a1: valid
+  r17-201-N3-mtls_jwt-a1: valid
+  r17-202-N5-mtls_jwt-a1: valid
+  r17-203-N5-mtls-a1: valid
+  r17-204-N1-mtls_jwt-a1: valid
+  r17-205-N1-mtls-a1: valid
+session campaign-1: 205 runs, 204 valid, complete

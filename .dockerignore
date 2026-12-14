@@ -1,0 +1,13 @@
+# Only git-ignored files: .git stays in the context so that the binary
+# carries the commit and the dirty flag.
+pki/out/
+results/
+vm/
+*.img
+*.pem
+*.key
+deploy/docker-compose.yml
+*.local.env
+**/__pycache__/
+.venv/
+.DS_Store

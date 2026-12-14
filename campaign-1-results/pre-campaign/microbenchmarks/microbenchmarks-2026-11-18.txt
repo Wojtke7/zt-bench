@@ -1,0 +1,372 @@
+# date:      2026-11-18T15:14:17Z
+# host:      zt-bench (Linux 7.0.0-1017-gcp x86_64)
+# cpu model: Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
+# pinned to: CPU 10
+# count:     20, benchtime 1s, pattern '.'
+# toolchain: golang@sha256:5e8afd493a7124a8586e134d9b532731161d4b9becf9dee5a5956b107426f93d
+goos: linux
+goarch: amd64
+pkg: github.com/Wojtke7/zt-bench/bench
+cpu: Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
+BenchmarkWork1000Rounds       	   13360	     89686 ns/op	       0 B/op	       0 allocs/op
+BenchmarkWork1000Rounds       	   13388	     89689 ns/op	       0 B/op	       0 allocs/op
+BenchmarkWork1000Rounds       	   13378	     89658 ns/op	       0 B/op	       0 allocs/op
+BenchmarkWork1000Rounds       	   13382	     89652 ns/op	       0 B/op	       0 allocs/op
+BenchmarkWork1000Rounds       	   13383	     89649 ns/op	       0 B/op	       0 allocs/op
+BenchmarkWork1000Rounds       	   13382	     89653 ns/op	       0 B/op	       0 allocs/op
+BenchmarkWork1000Rounds       	   13382	     89673 ns/op	       0 B/op	       0 allocs/op
+BenchmarkWork1000Rounds       	   13382	     89663 ns/op	       0 B/op	       0 allocs/op
+BenchmarkWork1000Rounds       	   13384	     89661 ns/op	       0 B/op	       0 allocs/op
+BenchmarkWork1000Rounds       	   13386	     89651 ns/op	       0 B/op	       0 allocs/op
+BenchmarkWork1000Rounds       	   13383	     89650 ns/op	       0 B/op	       0 allocs/op
+BenchmarkWork1000Rounds       	   13386	     89668 ns/op	       0 B/op	       0 allocs/op
+BenchmarkWork1000Rounds       	   13386	     89617 ns/op	       0 B/op	       0 allocs/op
+BenchmarkWork1000Rounds       	   13386	     89637 ns/op	       0 B/op	       0 allocs/op
+BenchmarkWork1000Rounds       	   13384	     89650 ns/op	       0 B/op	       0 allocs/op
+BenchmarkWork1000Rounds       	   13383	     89650 ns/op	       0 B/op	       0 allocs/op
+BenchmarkWork1000Rounds       	   13384	     89670 ns/op	       0 B/op	       0 allocs/op
+BenchmarkWork1000Rounds       	   13382	     89672 ns/op	       0 B/op	       0 allocs/op
+BenchmarkWork1000Rounds       	   13384	     89683 ns/op	       0 B/op	       0 allocs/op
+BenchmarkWork1000Rounds       	   13384	     89634 ns/op	       0 B/op	       0 allocs/op
+BenchmarkECDSAP256Sign        	   32889	     36462 ns/op	    6032 B/op	      58 allocs/op
+BenchmarkECDSAP256Sign        	   32842	     36425 ns/op	    6032 B/op	      58 allocs/op
+BenchmarkECDSAP256Sign        	   32905	     36452 ns/op	    6032 B/op	      58 allocs/op
+BenchmarkECDSAP256Sign        	   32809	     36468 ns/op	    6032 B/op	      58 allocs/op
+BenchmarkECDSAP256Sign        	   32758	     36460 ns/op	    6032 B/op	      58 allocs/op
+BenchmarkECDSAP256Sign        	   32810	     36479 ns/op	    6032 B/op	      58 allocs/op
+BenchmarkECDSAP256Sign        	   32838	     36476 ns/op	    6032 B/op	      58 allocs/op
+BenchmarkECDSAP256Sign        	   32899	     36400 ns/op	    6032 B/op	      58 allocs/op
+BenchmarkECDSAP256Sign        	   32810	     36446 ns/op	    6032 B/op	      58 allocs/op
+BenchmarkECDSAP256Sign        	   32916	     36453 ns/op	    6032 B/op	      58 allocs/op
+BenchmarkECDSAP256Sign        	   32886	     36447 ns/op	    6032 B/op	      58 allocs/op
+BenchmarkECDSAP256Sign        	   32892	     36517 ns/op	    6032 B/op	      58 allocs/op
+BenchmarkECDSAP256Sign        	   32845	     36472 ns/op	    6032 B/op	      58 allocs/op
+BenchmarkECDSAP256Sign        	   32894	     36435 ns/op	    6032 B/op	      58 allocs/op
+BenchmarkECDSAP256Sign        	   32926	     36431 ns/op	    6032 B/op	      58 allocs/op
+BenchmarkECDSAP256Sign        	   32905	     36413 ns/op	    6032 B/op	      58 allocs/op
+BenchmarkECDSAP256Sign        	   32872	     36403 ns/op	    6032 B/op	      58 allocs/op
+BenchmarkECDSAP256Sign        	   32896	     36414 ns/op	    6032 B/op	      58 allocs/op
+BenchmarkECDSAP256Sign        	   32905	     36424 ns/op	    6032 B/op	      58 allocs/op
+BenchmarkECDSAP256Sign        	   32826	     36419 ns/op	    6032 B/op	      58 allocs/op
+BenchmarkECDSAP256Verify      	   14967	     80157 ns/op	     544 B/op	       9 allocs/op
+BenchmarkECDSAP256Verify      	   14961	     80109 ns/op	     544 B/op	       9 allocs/op
+BenchmarkECDSAP256Verify      	   14967	     80130 ns/op	     544 B/op	       9 allocs/op
+BenchmarkECDSAP256Verify      	   14964	     80131 ns/op	     544 B/op	       9 allocs/op
+BenchmarkECDSAP256Verify      	   14968	     80113 ns/op	     544 B/op	       9 allocs/op
+BenchmarkECDSAP256Verify      	   14967	     80094 ns/op	     544 B/op	       9 allocs/op
+BenchmarkECDSAP256Verify      	   14974	     80104 ns/op	     544 B/op	       9 allocs/op
+BenchmarkECDSAP256Verify      	   14968	     80101 ns/op	     544 B/op	       9 allocs/op
+BenchmarkECDSAP256Verify      	   14964	     80091 ns/op	     544 B/op	       9 allocs/op
+BenchmarkECDSAP256Verify      	   14970	     80107 ns/op	     544 B/op	       9 allocs/op
+BenchmarkECDSAP256Verify      	   14967	     80095 ns/op	     544 B/op	       9 allocs/op
+BenchmarkECDSAP256Verify      	   14967	     80089 ns/op	     544 B/op	       9 allocs/op
+BenchmarkECDSAP256Verify      	   14958	     80106 ns/op	     544 B/op	       9 allocs/op
+BenchmarkECDSAP256Verify      	   14964	     80118 ns/op	     544 B/op	       9 allocs/op
+BenchmarkECDSAP256Verify      	   14965	     80091 ns/op	     544 B/op	       9 allocs/op
+BenchmarkECDSAP256Verify      	   14959	     80112 ns/op	     544 B/op	       9 allocs/op
+BenchmarkECDSAP256Verify      	   14961	     80131 ns/op	     544 B/op	       9 allocs/op
+BenchmarkECDSAP256Verify      	   14956	     80126 ns/op	     544 B/op	       9 allocs/op
+BenchmarkECDSAP256Verify      	   14958	     80145 ns/op	     544 B/op	       9 allocs/op
+BenchmarkECDSAP256Verify      	   14965	     80142 ns/op	     544 B/op	       9 allocs/op
+BenchmarkJWTVerifyInternal    	   13758	     87134 ns/op	    3008 B/op	      57 allocs/op
+BenchmarkJWTVerifyInternal    	   13762	     87086 ns/op	    3008 B/op	      57 allocs/op
+BenchmarkJWTVerifyInternal    	   13764	     86949 ns/op	    3008 B/op	      57 allocs/op
+BenchmarkJWTVerifyInternal    	   13689	     87000 ns/op	    3008 B/op	      57 allocs/op
+BenchmarkJWTVerifyInternal    	   13761	     87038 ns/op	    3008 B/op	      57 allocs/op
+BenchmarkJWTVerifyInternal    	   13784	     87114 ns/op	    3008 B/op	      57 allocs/op
+BenchmarkJWTVerifyInternal    	   13786	     87076 ns/op	    3008 B/op	      57 allocs/op
+BenchmarkJWTVerifyInternal    	   13778	     86948 ns/op	    3008 B/op	      57 allocs/op
+BenchmarkJWTVerifyInternal    	   13802	     86962 ns/op	    3008 B/op	      57 allocs/op
+BenchmarkJWTVerifyInternal    	   13798	     86916 ns/op	    3008 B/op	      57 allocs/op
+BenchmarkJWTVerifyInternal    	   13791	     86917 ns/op	    3008 B/op	      57 allocs/op
+BenchmarkJWTVerifyInternal    	   13786	     86879 ns/op	    3008 B/op	      57 allocs/op
+BenchmarkJWTVerifyInternal    	   13784	     86966 ns/op	    3008 B/op	      57 allocs/op
+BenchmarkJWTVerifyInternal    	   13792	     86849 ns/op	    3008 B/op	      57 allocs/op
+BenchmarkJWTVerifyInternal    	   13783	     86919 ns/op	    3008 B/op	      57 allocs/op
+BenchmarkJWTVerifyInternal    	   13801	     87024 ns/op	    3008 B/op	      57 allocs/op
+BenchmarkJWTVerifyInternal    	   13785	     86871 ns/op	    3008 B/op	      57 allocs/op
+BenchmarkJWTVerifyInternal    	   13792	     86953 ns/op	    3008 B/op	      57 allocs/op
+BenchmarkJWTVerifyInternal    	   13807	     86987 ns/op	    3008 B/op	      57 allocs/op
+BenchmarkJWTVerifyInternal    	   13783	     87015 ns/op	    3008 B/op	      57 allocs/op
+BenchmarkJWTVerifyExternal    	   13798	     86894 ns/op	    3008 B/op	      57 allocs/op
+BenchmarkJWTVerifyExternal    	   13796	     86981 ns/op	    3008 B/op	      57 allocs/op
+BenchmarkJWTVerifyExternal    	   13795	     86949 ns/op	    3008 B/op	      57 allocs/op
+BenchmarkJWTVerifyExternal    	   13796	     86971 ns/op	    3008 B/op	      57 allocs/op
+BenchmarkJWTVerifyExternal    	   13789	     86915 ns/op	    3008 B/op	      57 allocs/op
+BenchmarkJWTVerifyExternal    	   13800	     86931 ns/op	    3008 B/op	      57 allocs/op
+BenchmarkJWTVerifyExternal    	   13785	     87030 ns/op	    3008 B/op	      57 allocs/op
+BenchmarkJWTVerifyExternal    	   13764	     87066 ns/op	    3008 B/op	      57 allocs/op
+BenchmarkJWTVerifyExternal    	   13752	     87083 ns/op	    3008 B/op	      57 allocs/op
+BenchmarkJWTVerifyExternal    	   13784	     87016 ns/op	    3008 B/op	      57 allocs/op
+BenchmarkJWTVerifyExternal    	   13784	     86931 ns/op	    3008 B/op	      57 allocs/op
+BenchmarkJWTVerifyExternal    	   13778	     86985 ns/op	    3008 B/op	      57 allocs/op
+BenchmarkJWTVerifyExternal    	   13792	     86913 ns/op	    3008 B/op	      57 allocs/op
+BenchmarkJWTVerifyExternal    	   13761	     86826 ns/op	    3008 B/op	      57 allocs/op
+BenchmarkJWTVerifyExternal    	   13795	     87000 ns/op	    3008 B/op	      57 allocs/op
+BenchmarkJWTVerifyExternal    	   13800	     86917 ns/op	    3008 B/op	      57 allocs/op
+BenchmarkJWTVerifyExternal    	   13779	     86976 ns/op	    3008 B/op	      57 allocs/op
+BenchmarkJWTVerifyExternal    	   13790	     86946 ns/op	    3008 B/op	      57 allocs/op
+BenchmarkJWTVerifyExternal    	   13800	     86852 ns/op	    3008 B/op	      57 allocs/op
+BenchmarkJWTVerifyExternal    	   13795	     86954 ns/op	    3008 B/op	      57 allocs/op
+BenchmarkJWTMintInternal      	   28879	     41650 ns/op	    8697 B/op	      98 allocs/op
+BenchmarkJWTMintInternal      	   28642	     41653 ns/op	    8697 B/op	      98 allocs/op
+BenchmarkJWTMintInternal      	   28786	     41643 ns/op	    8697 B/op	      98 allocs/op
+BenchmarkJWTMintInternal      	   28509	     41695 ns/op	    8697 B/op	      98 allocs/op
+BenchmarkJWTMintInternal      	   28797	     41614 ns/op	    8697 B/op	      98 allocs/op
+BenchmarkJWTMintInternal      	   28824	     41764 ns/op	    8697 B/op	      98 allocs/op
+BenchmarkJWTMintInternal      	   28831	     41603 ns/op	    8697 B/op	      98 allocs/op
+BenchmarkJWTMintInternal      	   28803	     41632 ns/op	    8697 B/op	      98 allocs/op
+BenchmarkJWTMintInternal      	   28780	     41586 ns/op	    8697 B/op	      98 allocs/op
+BenchmarkJWTMintInternal      	   28796	     41679 ns/op	    8697 B/op	      98 allocs/op
+BenchmarkJWTMintInternal      	   28701	     41652 ns/op	    8697 B/op	      98 allocs/op
+BenchmarkJWTMintInternal      	   28663	     41632 ns/op	    8697 B/op	      98 allocs/op
+BenchmarkJWTMintInternal      	   28588	     41678 ns/op	    8697 B/op	      98 allocs/op
+BenchmarkJWTMintInternal      	   28832	     41644 ns/op	    8697 B/op	      98 allocs/op
+BenchmarkJWTMintInternal      	   28788	     41738 ns/op	    8697 B/op	      98 allocs/op
+BenchmarkJWTMintInternal      	   28714	     41663 ns/op	    8697 B/op	      98 allocs/op
+BenchmarkJWTMintInternal      	   28807	     41663 ns/op	    8697 B/op	      98 allocs/op
+BenchmarkJWTMintInternal      	   28816	     41565 ns/op	    8697 B/op	      98 allocs/op
+BenchmarkJWTMintInternal      	   28795	     41623 ns/op	    8697 B/op	      98 allocs/op
+BenchmarkJWTMintInternal      	   28705	     41728 ns/op	    8697 B/op	      98 allocs/op
+BenchmarkLayerJWTVerify       	   13681	     87597 ns/op	    3392 B/op	      60 allocs/op
+BenchmarkLayerJWTVerify       	   13677	     87642 ns/op	    3392 B/op	      60 allocs/op
+BenchmarkLayerJWTVerify       	   13689	     87626 ns/op	    3392 B/op	      60 allocs/op
+BenchmarkLayerJWTVerify       	   13690	     87686 ns/op	    3392 B/op	      60 allocs/op
+BenchmarkLayerJWTVerify       	   13681	     87645 ns/op	    3392 B/op	      60 allocs/op
+BenchmarkLayerJWTVerify       	   13639	     87610 ns/op	    3392 B/op	      60 allocs/op
+BenchmarkLayerJWTVerify       	   13690	     87605 ns/op	    3392 B/op	      60 allocs/op
+BenchmarkLayerJWTVerify       	   13669	     87385 ns/op	    3392 B/op	      60 allocs/op
+BenchmarkLayerJWTVerify       	   13699	     87534 ns/op	    3392 B/op	      60 allocs/op
+BenchmarkLayerJWTVerify       	   13688	     87546 ns/op	    3392 B/op	      60 allocs/op
+BenchmarkLayerJWTVerify       	   13701	     87771 ns/op	    3392 B/op	      60 allocs/op
+BenchmarkLayerJWTVerify       	   13696	     87472 ns/op	    3392 B/op	      60 allocs/op
+BenchmarkLayerJWTVerify       	   13710	     87507 ns/op	    3393 B/op	      60 allocs/op
+BenchmarkLayerJWTVerify       	   13710	     87575 ns/op	    3392 B/op	      60 allocs/op
+BenchmarkLayerJWTVerify       	   13693	     87603 ns/op	    3392 B/op	      60 allocs/op
+BenchmarkLayerJWTVerify       	   13671	     87684 ns/op	    3392 B/op	      60 allocs/op
+BenchmarkLayerJWTVerify       	   13689	     87682 ns/op	    3392 B/op	      60 allocs/op
+BenchmarkLayerJWTVerify       	   13686	     87616 ns/op	    3392 B/op	      60 allocs/op
+BenchmarkLayerJWTVerify       	   13694	     87559 ns/op	    3392 B/op	      60 allocs/op
+BenchmarkLayerJWTVerify       	   13705	     87515 ns/op	    3392 B/op	      60 allocs/op
+BenchmarkLayerJWTExchange     	    9096	    130400 ns/op	   12379 B/op	     159 allocs/op
+BenchmarkLayerJWTExchange     	    9250	    130558 ns/op	   12379 B/op	     159 allocs/op
+BenchmarkLayerJWTExchange     	    9086	    130708 ns/op	   12379 B/op	     159 allocs/op
+BenchmarkLayerJWTExchange     	    9219	    130737 ns/op	   12379 B/op	     159 allocs/op
+BenchmarkLayerJWTExchange     	    9154	    130608 ns/op	   12379 B/op	     159 allocs/op
+BenchmarkLayerJWTExchange     	    9246	    130705 ns/op	   12379 B/op	     159 allocs/op
+BenchmarkLayerJWTExchange     	    9031	    130707 ns/op	   12379 B/op	     159 allocs/op
+BenchmarkLayerJWTExchange     	    9062	    130630 ns/op	   12379 B/op	     159 allocs/op
+BenchmarkLayerJWTExchange     	    9168	    130632 ns/op	   12379 B/op	     159 allocs/op
+BenchmarkLayerJWTExchange     	    9176	    130654 ns/op	   12379 B/op	     159 allocs/op
+BenchmarkLayerJWTExchange     	    9169	    130624 ns/op	   12379 B/op	     159 allocs/op
+BenchmarkLayerJWTExchange     	    9206	    130749 ns/op	   12379 B/op	     159 allocs/op
+BenchmarkLayerJWTExchange     	    9087	    130667 ns/op	   12379 B/op	     159 allocs/op
+BenchmarkLayerJWTExchange     	    9283	    130693 ns/op	   12379 B/op	     159 allocs/op
+BenchmarkLayerJWTExchange     	    9240	    130657 ns/op	   12379 B/op	     159 allocs/op
+BenchmarkLayerJWTExchange     	    9068	    130694 ns/op	   12379 B/op	     159 allocs/op
+BenchmarkLayerJWTExchange     	    9176	    130697 ns/op	   12379 B/op	     159 allocs/op
+BenchmarkLayerJWTExchange     	    9337	    130716 ns/op	   12379 B/op	     159 allocs/op
+BenchmarkLayerJWTExchange     	    9328	    130682 ns/op	   12379 B/op	     159 allocs/op
+BenchmarkLayerJWTExchange     	    9328	    130682 ns/op	   12379 B/op	     159 allocs/op
+BenchmarkLayerCallerAuthz     	95269419	        12.43 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLayerCallerAuthz     	95118901	        11.91 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLayerCallerAuthz     	94363242	        11.94 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLayerCallerAuthz     	94683400	        12.51 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLayerCallerAuthz     	95928613	        11.99 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLayerCallerAuthz     	96936874	        12.00 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLayerCallerAuthz     	94386250	        12.00 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLayerCallerAuthz     	96777267	        11.92 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLayerCallerAuthz     	94345363	        11.95 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLayerCallerAuthz     	98400919	        12.55 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLayerCallerAuthz     	95698052	        11.91 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLayerCallerAuthz     	94697649	        11.98 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLayerCallerAuthz     	98075896	        11.91 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLayerCallerAuthz     	96651150	        11.96 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLayerCallerAuthz     	95723152	        12.38 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLayerCallerAuthz     	97686052	        12.06 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLayerCallerAuthz     	96744163	        11.96 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLayerCallerAuthz     	95255581	        11.90 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLayerCallerAuthz     	96667944	        12.00 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLayerCallerAuthz     	93313315	        12.06 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMTLSHandshakeFull    	    1522	    765403 ns/op	   96452 B/op	    1082 allocs/op
+BenchmarkMTLSHandshakeFull    	    1545	    764445 ns/op	   96466 B/op	    1082 allocs/op
+BenchmarkMTLSHandshakeFull    	    1546	    765437 ns/op	   96470 B/op	    1082 allocs/op
+BenchmarkMTLSHandshakeFull    	    1550	    764990 ns/op	   96470 B/op	    1082 allocs/op
+BenchmarkMTLSHandshakeFull    	    1552	    764536 ns/op	   96459 B/op	    1082 allocs/op
+BenchmarkMTLSHandshakeFull    	    1544	    765127 ns/op	   96455 B/op	    1082 allocs/op
+BenchmarkMTLSHandshakeFull    	    1545	    764601 ns/op	   96455 B/op	    1082 allocs/op
+BenchmarkMTLSHandshakeFull    	    1545	    764960 ns/op	   96455 B/op	    1082 allocs/op
+BenchmarkMTLSHandshakeFull    	    1534	    764457 ns/op	   96455 B/op	    1082 allocs/op
+BenchmarkMTLSHandshakeFull    	    1552	    764440 ns/op	   96455 B/op	    1082 allocs/op
+BenchmarkMTLSHandshakeFull    	    1544	    764495 ns/op	   96459 B/op	    1082 allocs/op
+BenchmarkMTLSHandshakeFull    	    1545	    764802 ns/op	   96459 B/op	    1082 allocs/op
+BenchmarkMTLSHandshakeFull    	    1548	    764867 ns/op	   96481 B/op	    1082 allocs/op
+BenchmarkMTLSHandshakeFull    	    1555	    765349 ns/op	   96459 B/op	    1082 allocs/op
+BenchmarkMTLSHandshakeFull    	    1544	    766272 ns/op	   96473 B/op	    1082 allocs/op
+BenchmarkMTLSHandshakeFull    	    1542	    765409 ns/op	   96459 B/op	    1082 allocs/op
+BenchmarkMTLSHandshakeFull    	    1548	    764882 ns/op	   96459 B/op	    1082 allocs/op
+BenchmarkMTLSHandshakeFull    	    1546	    765328 ns/op	   96470 B/op	    1082 allocs/op
+BenchmarkMTLSHandshakeFull    	    1552	    765232 ns/op	   96459 B/op	    1082 allocs/op
+BenchmarkMTLSHandshakeFull    	    1542	    765364 ns/op	   96455 B/op	    1082 allocs/op
+BenchmarkMTLSHandshakeResumed 	    3382	    343386 ns/op	   98244 B/op	     935 allocs/op
+BenchmarkMTLSHandshakeResumed 	    3381	    344976 ns/op	   98244 B/op	     935 allocs/op
+BenchmarkMTLSHandshakeResumed 	    3390	    344631 ns/op	   98238 B/op	     935 allocs/op
+BenchmarkMTLSHandshakeResumed 	    3360	    344800 ns/op	   98238 B/op	     935 allocs/op
+BenchmarkMTLSHandshakeResumed 	    3392	    344419 ns/op	   98238 B/op	     935 allocs/op
+BenchmarkMTLSHandshakeResumed 	    3378	    344219 ns/op	   98238 B/op	     935 allocs/op
+BenchmarkMTLSHandshakeResumed 	    3350	    344301 ns/op	   98238 B/op	     935 allocs/op
+BenchmarkMTLSHandshakeResumed 	    3375	    345073 ns/op	   98238 B/op	     935 allocs/op
+BenchmarkMTLSHandshakeResumed 	    3388	    344387 ns/op	   98241 B/op	     935 allocs/op
+BenchmarkMTLSHandshakeResumed 	    3415	    344742 ns/op	   98238 B/op	     935 allocs/op
+BenchmarkMTLSHandshakeResumed 	    3432	    344678 ns/op	   98238 B/op	     935 allocs/op
+BenchmarkMTLSHandshakeResumed 	    3397	    344444 ns/op	   98238 B/op	     935 allocs/op
+BenchmarkMTLSHandshakeResumed 	    3364	    345336 ns/op	   98238 B/op	     935 allocs/op
+BenchmarkMTLSHandshakeResumed 	    3378	    344465 ns/op	   98238 B/op	     935 allocs/op
+BenchmarkMTLSHandshakeResumed 	    3382	    344417 ns/op	   98241 B/op	     935 allocs/op
+BenchmarkMTLSHandshakeResumed 	    3379	    344652 ns/op	   98241 B/op	     935 allocs/op
+BenchmarkMTLSHandshakeResumed 	    3382	    344720 ns/op	   98238 B/op	     935 allocs/op
+BenchmarkMTLSHandshakeResumed 	    3393	    344227 ns/op	   98238 B/op	     935 allocs/op
+BenchmarkMTLSHandshakeResumed 	    3370	    344370 ns/op	   98238 B/op	     935 allocs/op
+BenchmarkMTLSHandshakeResumed 	    3393	    344433 ns/op	   98238 B/op	     935 allocs/op
+BenchmarkTCPConnect           	   33140	     36124 ns/op	    1048 B/op	      26 allocs/op
+BenchmarkTCPConnect           	   33285	     36185 ns/op	    1048 B/op	      26 allocs/op
+BenchmarkTCPConnect           	   33199	     36239 ns/op	    1048 B/op	      26 allocs/op
+BenchmarkTCPConnect           	   33142	     36212 ns/op	    1048 B/op	      26 allocs/op
+BenchmarkTCPConnect           	   33088	     36150 ns/op	    1048 B/op	      26 allocs/op
+BenchmarkTCPConnect           	   33304	     36227 ns/op	    1048 B/op	      26 allocs/op
+BenchmarkTCPConnect           	   33038	     36297 ns/op	    1048 B/op	      26 allocs/op
+BenchmarkTCPConnect           	   33147	     36342 ns/op	    1048 B/op	      26 allocs/op
+BenchmarkTCPConnect           	   33076	     36238 ns/op	    1048 B/op	      26 allocs/op
+BenchmarkTCPConnect           	   33112	     36141 ns/op	    1048 B/op	      26 allocs/op
+BenchmarkTCPConnect           	   33247	     36188 ns/op	    1048 B/op	      26 allocs/op
+BenchmarkTCPConnect           	   33196	     36323 ns/op	    1048 B/op	      26 allocs/op
+BenchmarkTCPConnect           	   33118	     35801 ns/op	    1048 B/op	      26 allocs/op
+BenchmarkTCPConnect           	   33601	     35627 ns/op	    1048 B/op	      26 allocs/op
+BenchmarkTCPConnect           	   33542	     35664 ns/op	    1048 B/op	      26 allocs/op
+BenchmarkTCPConnect           	   33512	     35759 ns/op	    1048 B/op	      26 allocs/op
+BenchmarkTCPConnect           	   33460	     35795 ns/op	    1048 B/op	      26 allocs/op
+BenchmarkTCPConnect           	   33559	     35565 ns/op	    1048 B/op	      26 allocs/op
+BenchmarkTCPConnect           	   33508	     35758 ns/op	    1048 B/op	      26 allocs/op
+BenchmarkTCPConnect           	   33550	     35662 ns/op	    1048 B/op	      26 allocs/op
+BenchmarkRoundTripPlain       	  135044	      8893 ns/op	 100.75 MB/s	       0 B/op	       0 allocs/op
+BenchmarkRoundTripPlain       	  135801	      8818 ns/op	 101.61 MB/s	       0 B/op	       0 allocs/op
+BenchmarkRoundTripPlain       	  135949	      8822 ns/op	 101.56 MB/s	       0 B/op	       0 allocs/op
+BenchmarkRoundTripPlain       	  135820	      8838 ns/op	 101.38 MB/s	       0 B/op	       0 allocs/op
+BenchmarkRoundTripPlain       	  135448	      8807 ns/op	 101.74 MB/s	       0 B/op	       0 allocs/op
+BenchmarkRoundTripPlain       	  134985	      8813 ns/op	 101.66 MB/s	       0 B/op	       0 allocs/op
+BenchmarkRoundTripPlain       	  134949	      8827 ns/op	 101.51 MB/s	       0 B/op	       0 allocs/op
+BenchmarkRoundTripPlain       	  134464	      8814 ns/op	 101.66 MB/s	       0 B/op	       0 allocs/op
+BenchmarkRoundTripPlain       	  134881	      8822 ns/op	 101.56 MB/s	       0 B/op	       0 allocs/op
+BenchmarkRoundTripPlain       	  134592	      8842 ns/op	 101.34 MB/s	       0 B/op	       0 allocs/op
+BenchmarkRoundTripPlain       	  134504	      8822 ns/op	 101.56 MB/s	       0 B/op	       0 allocs/op
+BenchmarkRoundTripPlain       	  134821	      8813 ns/op	 101.67 MB/s	       0 B/op	       0 allocs/op
+BenchmarkRoundTripPlain       	  134798	      8840 ns/op	 101.36 MB/s	       0 B/op	       0 allocs/op
+BenchmarkRoundTripPlain       	  134373	      8815 ns/op	 101.65 MB/s	       0 B/op	       0 allocs/op
+BenchmarkRoundTripPlain       	  134740	      8822 ns/op	 101.56 MB/s	       0 B/op	       0 allocs/op
+BenchmarkRoundTripPlain       	  134722	      8833 ns/op	 101.44 MB/s	       0 B/op	       0 allocs/op
+BenchmarkRoundTripPlain       	  134414	      8804 ns/op	 101.77 MB/s	       0 B/op	       0 allocs/op
+BenchmarkRoundTripPlain       	  134890	      8812 ns/op	 101.68 MB/s	       0 B/op	       0 allocs/op
+BenchmarkRoundTripPlain       	  134911	      8830 ns/op	 101.47 MB/s	       0 B/op	       0 allocs/op
+BenchmarkRoundTripPlain       	  134494	      8806 ns/op	 101.75 MB/s	       0 B/op	       0 allocs/op
+BenchmarkRoundTripTLS         	  114045	     10403 ns/op	  86.13 MB/s	       0 B/op	       0 allocs/op
+BenchmarkRoundTripTLS         	  114777	     10492 ns/op	  85.39 MB/s	       0 B/op	       0 allocs/op
+BenchmarkRoundTripTLS         	  114222	     10395 ns/op	  86.20 MB/s	       0 B/op	       0 allocs/op
+BenchmarkRoundTripTLS         	  114764	     10514 ns/op	  85.22 MB/s	       0 B/op	       0 allocs/op
+BenchmarkRoundTripTLS         	  114818	     10427 ns/op	  85.93 MB/s	       0 B/op	       0 allocs/op
+BenchmarkRoundTripTLS         	  114762	     10415 ns/op	  86.03 MB/s	       0 B/op	       0 allocs/op
+BenchmarkRoundTripTLS         	  114792	     10523 ns/op	  85.14 MB/s	       0 B/op	       0 allocs/op
+BenchmarkRoundTripTLS         	  114728	     10416 ns/op	  86.02 MB/s	       0 B/op	       0 allocs/op
+BenchmarkRoundTripTLS         	  114523	     10407 ns/op	  86.10 MB/s	       0 B/op	       0 allocs/op
+BenchmarkRoundTripTLS         	  114862	     10553 ns/op	  84.90 MB/s	       0 B/op	       0 allocs/op
+BenchmarkRoundTripTLS         	  114768	     10424 ns/op	  85.96 MB/s	       0 B/op	       0 allocs/op
+BenchmarkRoundTripTLS         	  114834	     10420 ns/op	  85.99 MB/s	       0 B/op	       0 allocs/op
+BenchmarkRoundTripTLS         	  114820	     10519 ns/op	  85.18 MB/s	       0 B/op	       0 allocs/op
+BenchmarkRoundTripTLS         	  114649	     10439 ns/op	  85.83 MB/s	       0 B/op	       0 allocs/op
+BenchmarkRoundTripTLS         	  114490	     10399 ns/op	  86.16 MB/s	       0 B/op	       0 allocs/op
+BenchmarkRoundTripTLS         	  114900	     10530 ns/op	  85.09 MB/s	       0 B/op	       0 allocs/op
+BenchmarkRoundTripTLS         	  114511	     10428 ns/op	  85.92 MB/s	       0 B/op	       0 allocs/op
+BenchmarkRoundTripTLS         	  114386	     10402 ns/op	  86.14 MB/s	       0 B/op	       0 allocs/op
+BenchmarkRoundTripTLS         	  114769	     10464 ns/op	  85.63 MB/s	       0 B/op	       0 allocs/op
+BenchmarkRoundTripTLS         	  114634	     10422 ns/op	  85.97 MB/s	       0 B/op	       0 allocs/op
+BenchmarkHopBoundary/baseline 	   46597	     25510 ns/op	    6877 B/op	      82 allocs/op
+BenchmarkHopBoundary/baseline 	   46843	     25557 ns/op	    6877 B/op	      82 allocs/op
+BenchmarkHopBoundary/baseline 	   46800	     25604 ns/op	    6877 B/op	      82 allocs/op
+BenchmarkHopBoundary/baseline 	   46635	     25556 ns/op	    6877 B/op	      82 allocs/op
+BenchmarkHopBoundary/baseline 	   46714	     25559 ns/op	    6877 B/op	      82 allocs/op
+BenchmarkHopBoundary/baseline 	   46575	     25605 ns/op	    6877 B/op	      82 allocs/op
+BenchmarkHopBoundary/baseline 	   46707	     25612 ns/op	    6877 B/op	      82 allocs/op
+BenchmarkHopBoundary/baseline 	   46736	     25675 ns/op	    6877 B/op	      82 allocs/op
+BenchmarkHopBoundary/baseline 	   46827	     25650 ns/op	    6877 B/op	      82 allocs/op
+BenchmarkHopBoundary/baseline 	   46624	     25596 ns/op	    6877 B/op	      82 allocs/op
+BenchmarkHopBoundary/baseline 	   46723	     25551 ns/op	    6877 B/op	      82 allocs/op
+BenchmarkHopBoundary/baseline 	   46816	     25660 ns/op	    6877 B/op	      82 allocs/op
+BenchmarkHopBoundary/baseline 	   46690	     25528 ns/op	    6877 B/op	      82 allocs/op
+BenchmarkHopBoundary/baseline 	   46645	     25590 ns/op	    6877 B/op	      82 allocs/op
+BenchmarkHopBoundary/baseline 	   46651	     25657 ns/op	    6877 B/op	      82 allocs/op
+BenchmarkHopBoundary/baseline 	   46762	     25557 ns/op	    6877 B/op	      82 allocs/op
+BenchmarkHopBoundary/baseline 	   46758	     25475 ns/op	    6877 B/op	      82 allocs/op
+BenchmarkHopBoundary/baseline 	   46717	     25601 ns/op	    6877 B/op	      82 allocs/op
+BenchmarkHopBoundary/baseline 	   46610	     25664 ns/op	    6877 B/op	      82 allocs/op
+BenchmarkHopBoundary/baseline 	   46736	     25659 ns/op	    6877 B/op	      82 allocs/op
+BenchmarkHopBoundary/mtls     	   40723	     29425 ns/op	    6878 B/op	      82 allocs/op
+BenchmarkHopBoundary/mtls     	   40581	     29427 ns/op	    6878 B/op	      82 allocs/op
+BenchmarkHopBoundary/mtls     	   40596	     29432 ns/op	    6878 B/op	      82 allocs/op
+BenchmarkHopBoundary/mtls     	   40515	     29515 ns/op	    6878 B/op	      82 allocs/op
+BenchmarkHopBoundary/mtls     	   40614	     29454 ns/op	    6878 B/op	      82 allocs/op
+BenchmarkHopBoundary/mtls     	   40674	     29407 ns/op	    6878 B/op	      82 allocs/op
+BenchmarkHopBoundary/mtls     	   40484	     29536 ns/op	    6878 B/op	      82 allocs/op
+BenchmarkHopBoundary/mtls     	   40582	     29504 ns/op	    6878 B/op	      82 allocs/op
+BenchmarkHopBoundary/mtls     	   40554	     29445 ns/op	    6878 B/op	      82 allocs/op
+BenchmarkHopBoundary/mtls     	   40699	     29474 ns/op	    6878 B/op	      82 allocs/op
+BenchmarkHopBoundary/mtls     	   40474	     29447 ns/op	    6878 B/op	      82 allocs/op
+BenchmarkHopBoundary/mtls     	   40579	     29466 ns/op	    6878 B/op	      82 allocs/op
+BenchmarkHopBoundary/mtls     	   40687	     29497 ns/op	    6878 B/op	      82 allocs/op
+BenchmarkHopBoundary/mtls     	   40497	     29514 ns/op	    6878 B/op	      82 allocs/op
+BenchmarkHopBoundary/mtls     	   40642	     29430 ns/op	    6878 B/op	      82 allocs/op
+BenchmarkHopBoundary/mtls     	   40610	     29385 ns/op	    6878 B/op	      82 allocs/op
+BenchmarkHopBoundary/mtls     	   40598	     29439 ns/op	    6878 B/op	      82 allocs/op
+BenchmarkHopBoundary/mtls     	   40644	     29455 ns/op	    6878 B/op	      82 allocs/op
+BenchmarkHopBoundary/mtls     	   40738	     29415 ns/op	    6878 B/op	      82 allocs/op
+BenchmarkHopBoundary/mtls     	   40666	     29423 ns/op	    6878 B/op	      82 allocs/op
+BenchmarkHopBoundary/jwt      	   10000	    117463 ns/op	   10899 B/op	     146 allocs/op
+BenchmarkHopBoundary/jwt      	    9763	    117673 ns/op	   10899 B/op	     146 allocs/op
+BenchmarkHopBoundary/jwt      	    9895	    117633 ns/op	   10899 B/op	     146 allocs/op
+BenchmarkHopBoundary/jwt      	    9920	    117682 ns/op	   10899 B/op	     146 allocs/op
+BenchmarkHopBoundary/jwt      	    9891	    117770 ns/op	   10899 B/op	     146 allocs/op
+BenchmarkHopBoundary/jwt      	    9945	    117601 ns/op	   10899 B/op	     146 allocs/op
+BenchmarkHopBoundary/jwt      	    9982	    117527 ns/op	   10899 B/op	     146 allocs/op
+BenchmarkHopBoundary/jwt      	    9824	    117576 ns/op	   10899 B/op	     146 allocs/op
+BenchmarkHopBoundary/jwt      	    9991	    117501 ns/op	   10899 B/op	     146 allocs/op
+BenchmarkHopBoundary/jwt      	    9937	    117517 ns/op	   10899 B/op	     146 allocs/op
+BenchmarkHopBoundary/jwt      	    9837	    117770 ns/op	   10899 B/op	     146 allocs/op
+BenchmarkHopBoundary/jwt      	    9946	    117606 ns/op	   10899 B/op	     146 allocs/op
+BenchmarkHopBoundary/jwt      	    9942	    117637 ns/op	   10899 B/op	     146 allocs/op
+BenchmarkHopBoundary/jwt      	    9948	    117658 ns/op	   10899 B/op	     146 allocs/op
+BenchmarkHopBoundary/jwt      	    9928	    117717 ns/op	   10899 B/op	     146 allocs/op
+BenchmarkHopBoundary/jwt      	    9955	    117590 ns/op	   10899 B/op	     146 allocs/op
+BenchmarkHopBoundary/jwt      	    9861	    117635 ns/op	   10899 B/op	     146 allocs/op
+BenchmarkHopBoundary/jwt      	    9930	    117547 ns/op	   10899 B/op	     146 allocs/op
+BenchmarkHopBoundary/jwt      	    9888	    117608 ns/op	   10899 B/op	     146 allocs/op
+BenchmarkHopBoundary/jwt      	    9958	    117666 ns/op	   10899 B/op	     146 allocs/op
+BenchmarkHopBoundary/mtls+jwt 	    9638	    122360 ns/op	   10900 B/op	     146 allocs/op
+BenchmarkHopBoundary/mtls+jwt 	    9506	    122477 ns/op	   10900 B/op	     146 allocs/op
+BenchmarkHopBoundary/mtls+jwt 	    9583	    122334 ns/op	   10900 B/op	     146 allocs/op
+BenchmarkHopBoundary/mtls+jwt 	    9368	    122400 ns/op	   10900 B/op	     146 allocs/op
+BenchmarkHopBoundary/mtls+jwt 	    9560	    122453 ns/op	   10900 B/op	     146 allocs/op
+BenchmarkHopBoundary/mtls+jwt 	    9648	    122525 ns/op	   10900 B/op	     146 allocs/op
+BenchmarkHopBoundary/mtls+jwt 	    9598	    122584 ns/op	   10900 B/op	     146 allocs/op
+BenchmarkHopBoundary/mtls+jwt 	    9517	    122453 ns/op	   10900 B/op	     146 allocs/op
+BenchmarkHopBoundary/mtls+jwt 	    9474	    122476 ns/op	   10900 B/op	     146 allocs/op
+BenchmarkHopBoundary/mtls+jwt 	    9630	    122557 ns/op	   10900 B/op	     146 allocs/op
+BenchmarkHopBoundary/mtls+jwt 	    9582	    122377 ns/op	   10900 B/op	     146 allocs/op
+BenchmarkHopBoundary/mtls+jwt 	    9564	    122483 ns/op	   10900 B/op	     146 allocs/op
+BenchmarkHopBoundary/mtls+jwt 	    9435	    122559 ns/op	   10900 B/op	     146 allocs/op
+BenchmarkHopBoundary/mtls+jwt 	    9499	    122515 ns/op	   10900 B/op	     146 allocs/op
+BenchmarkHopBoundary/mtls+jwt 	    9454	    122566 ns/op	   10900 B/op	     146 allocs/op
+BenchmarkHopBoundary/mtls+jwt 	    9574	    122483 ns/op	   10900 B/op	     146 allocs/op
+BenchmarkHopBoundary/mtls+jwt 	    9427	    122396 ns/op	   10900 B/op	     146 allocs/op
+BenchmarkHopBoundary/mtls+jwt 	    9572	    122471 ns/op	   10900 B/op	     146 allocs/op
+BenchmarkHopBoundary/mtls+jwt 	    9608	    122530 ns/op	   10900 B/op	     146 allocs/op
+BenchmarkHopBoundary/mtls+jwt 	    9596	    122632 ns/op	   10900 B/op	     146 allocs/op
+PASS
+ok  	github.com/Wojtke7/zt-bench/bench	562.874s

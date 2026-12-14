@@ -1,0 +1,32 @@
+# date:      2026-11-21T09:06:04Z
+# host:      zt-bench (Linux 7.0.0-1017-gcp x86_64)
+# cpu model: Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
+# pinned to: CPU 10
+# count:     20, benchtime 1s, pattern 'Work1000Rounds'
+# toolchain: golang@sha256:5e8afd493a7124a8586e134d9b532731161d4b9becf9dee5a5956b107426f93d
+goos: linux
+goarch: amd64
+pkg: github.com/Wojtke7/zt-bench/bench
+cpu: Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
+BenchmarkWork1000Rounds 	   13334	     90004 ns/op	       0 B/op	       0 allocs/op
+BenchmarkWork1000Rounds 	   13336	     89978 ns/op	       0 B/op	       0 allocs/op
+BenchmarkWork1000Rounds 	   13324	     89959 ns/op	       0 B/op	       0 allocs/op
+BenchmarkWork1000Rounds 	   13339	     89921 ns/op	       0 B/op	       0 allocs/op
+BenchmarkWork1000Rounds 	   13335	     90070 ns/op	       0 B/op	       0 allocs/op
+BenchmarkWork1000Rounds 	   13338	     89957 ns/op	       0 B/op	       0 allocs/op
+BenchmarkWork1000Rounds 	   13336	     89890 ns/op	       0 B/op	       0 allocs/op
+BenchmarkWork1000Rounds 	   13328	     89957 ns/op	       0 B/op	       0 allocs/op
+BenchmarkWork1000Rounds 	   13336	     90003 ns/op	       0 B/op	       0 allocs/op
+BenchmarkWork1000Rounds 	   13338	     90023 ns/op	       0 B/op	       0 allocs/op
+BenchmarkWork1000Rounds 	   13336	     89985 ns/op	       0 B/op	       0 allocs/op
+BenchmarkWork1000Rounds 	   13340	     89920 ns/op	       0 B/op	       0 allocs/op
+BenchmarkWork1000Rounds 	   13320	     89964 ns/op	       0 B/op	       0 allocs/op
+BenchmarkWork1000Rounds 	   13340	     89953 ns/op	       0 B/op	       0 allocs/op
+BenchmarkWork1000Rounds 	   13339	     90075 ns/op	       0 B/op	       0 allocs/op
+BenchmarkWork1000Rounds 	   13338	     89962 ns/op	       0 B/op	       0 allocs/op
+BenchmarkWork1000Rounds 	   13336	     89967 ns/op	       0 B/op	       0 allocs/op
+BenchmarkWork1000Rounds 	   13338	     89963 ns/op	       0 B/op	       0 allocs/op
+BenchmarkWork1000Rounds 	   13336	     89954 ns/op	       0 B/op	       0 allocs/op
+BenchmarkWork1000Rounds 	   13336	     89899 ns/op	       0 B/op	       0 allocs/op
+PASS
+ok  	github.com/Wojtke7/zt-bench/bench	42.191s
