@@ -1,6 +1,6 @@
 # zt-bench
 
-Experimental environment for measuring the performance cost of Zero Trust mechanisms – mutual TLS and JWT – in chains of microservice calls. Part of the master's thesis *"Analysis of the Impact of Zero Trust Security Mechanisms on the Performance of Microservice Systems"*.
+Experimental environment for measuring the performance cost of Zero Trust mechanisms – mutual TLS and JWT – in chains of microservice calls. Practical part of the article *"Analysis of the Impact of Zero Trust Security Mechanisms on the Performance of Microservice Systems"*.
 
 A single Go binary serves every node of a linear chain `load generator → Edge → S1 → … → SN`. Four configurations are compared (baseline, mTLS, JWT, mTLS + JWT) for several chain lengths N. The variant is selected only by environment variables (`MTLS`, `JWT`), and the code of a mechanism is attached only when its flag is on, so the baseline path is the same in every configuration. Everything else is held constant: HTTP/1.1, an explicit connection pool, TLS 1.3 with X25519 and no resumption, ES256 tokens verified on every hop, CPU pinning with cpusets, and fixed work and response size on the last hop.
 
